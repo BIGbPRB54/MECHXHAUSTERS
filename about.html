@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the vision and mission behind MECHXHAUSTERS: making formula-style performance accessible to India's next generation of drivers.">
+    <title>MECHXHAUSTERS | About &amp; Our Story</title>
+    <script>document.documentElement.classList.add('about-loader-enabled');</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #f06a32;
+            --secondary: #ffb84d;
+            --dark: #111110;
+            --panel: #211d19;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(240,106,50,0.24), transparent 52%), var(--dark);
+            color: #f5f1ea;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, var(--primary), var(--secondary));
+            background-clip: text;
+            color: transparent;
+            -webkit-background-clip: text;
+        }
+
+        .bg-gradient-to-r {
+            background-image: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+        }
+
+        .ember-button {
+            background: linear-gradient(100deg, var(--primary), var(--secondary));
+            color: #17120e;
+        }
+
+        .ember-hero {
+            background: radial-gradient(ellipse at 50% 45%, rgba(240,90,32,0.5) 0%, rgba(70,34,20,0.94) 55%, #111110 100%);
+        }
+
+        .process-chain {
+            position: relative;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .process-chain::before {
+            position: absolute;
+            top: 1rem;
+            bottom: 1rem;
+            left: 1rem;
+            width: 2px;
+            background: linear-gradient(var(--primary), var(--secondary));
+            content: "";
+            opacity: .55;
+        }
+
+        .process-chain .process-step {
+            position: relative;
+            width: auto;
+            margin-left: 3rem;
+        }
+
+        .process-node {
+            position: absolute;
+            top: 1.25rem;
+            left: -3rem;
+            z-index: 1;
+            display: grid;
+            width: 2rem;
+            height: 2rem;
+            place-items: center;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            background: #fffaf6;
+            color: #b84d24;
+            font-family: 'Orbitron', sans-serif;
+            font-size: .7rem;
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            .process-chain::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .process-chain .process-step {
+                width: calc(50% - 3rem);
+                margin: 0;
+            }
+
+            .process-chain .process-step:nth-child(odd) {
+                margin-right: auto;
+                text-align: right;
+            }
+
+            .process-chain .process-step:nth-child(even) {
+                margin-left: auto;
+            }
+
+            .process-chain .process-step:nth-child(odd) .process-node {
+                left: calc(100% + 2rem);
+            }
+
+            .process-chain .process-step:nth-child(even) .process-node {
+                left: -4rem;
+            }
+        }
+
+        .about-page {
+            opacity: 1;
+        }
+
+        .about-loader-enabled .about-page {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .about-loader-enabled.about-page-ready .about-page {
+            opacity: 1;
+        }
+
+        .about-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: #111110;
+            opacity: 1;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+
+        .about-loader.is-fading {
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        .about-loader video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-loader::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(17, 17, 16, 0.42), rgba(17, 17, 16, 0.04));
+            content: "";
+        }
+
+        .about-loader-content {
+            position: relative;
+            z-index: 1;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-loader,
+            .about-loader-enabled .about-page {
+                transition-duration: 0.01ms;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="site-theme.css">
+</head>
+<body>
+    <div id="aboutLoader" class="about-loader" role="status" aria-label="Loading About page">
+        <video id="aboutLoaderVideo" autoplay muted playsinline preload="auto" aria-hidden="true">
+            <source src="./slowmo.mp4" type="video/mp4">
+        </video>
+        <div class="about-loader-content">
+            <p class="orbitron text-2xl font-bold md:text-4xl"><span class="gradient-text">MECHX</span>HAUSTERS</p>
+            <p class="orbitron mt-3 text-xs uppercase tracking-[0.35em] text-[#ffb84d]">Loading our story</p>
+        </div>
+    </div>
+    <div id="aboutPage" class="about-page">
+    <nav class="fixed w-full py-4 px-6 z-40 backdrop-blur-md bg-black/50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="orbitron text-2xl font-bold">
+                <span class="gradient-text">MECHX</span>HAUSTERS
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="index.html" class="ml-6 px-6 py-2 bg-gradient-to-r from-purple-700 to-cyan-500 rounded-full orbitron hover:opacity-90 transition">Home</a>
+                <a href="about.html" aria-current="page" class="hover:text-cyan-400 transition">About</a>
+                <a href="vehicles.html" class="hover:text-cyan-400 transition">Generations</a>
+                <a href="racetrack-events.html" class="hover:text-cyan-400 transition">Our Journey</a>
+                <a href="media.html" class="hover:text-cyan-400 transition">Media</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+
+            <button id="mobileMenuButton" class="md:hidden" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden absolute top-full left-0 w-full bg-black/95 p-6 border-t border-gray-800">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html" aria-current="page" class="py-2 hover:text-cyan-400 transition">About</a>
+                <a href="vehicles.html" class="py-2 hover:text-cyan-400 transition">Generations</a>
+                <a href="racetrack-events.html" class="py-2 hover:text-cyan-400 transition">Our Journey</a>
+                <a href="media.html" class="py-2 hover:text-cyan-400 transition">Media</a>
+                <a href="contact.html" class="py-2 hover:text-cyan-400 transition">Contact</a>
+                <a href="contact.html" class="mt-4 px-6 py-3 bg-gradient-to-r from-purple-700 to-cyan-500 rounded-full orbitron text-center hover:opacity-90 transition">Reserve Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="ember-hero relative isolate flex min-h-[420px] items-center justify-center overflow-hidden px-6 pb-14 pt-32 text-center">
+            <img src="./mechxlogo.png" alt="" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 object-contain opacity-20" style="width:min(760px,88vw);height:90%;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply">
+            <div class="relative z-10 max-w-4xl">
+                <p class="orbitron mb-5 text-xs uppercase tracking-[0.35em] text-[#ffb84d]">Built around the drive</p>
+                <h1 class="orbitron mb-6 text-4xl font-bold leading-tight md:text-6xl"><span class="gradient-text">OUR STORY</span><br>STARTS AT THE APEX</h1>
+                <p class="mx-auto max-w-3xl text-lg leading-relaxed text-gray-200 md:text-xl">
+                    MECHXHAUSTERS is here to open the door to formula-style performance: purposeful machines, real driving involvement, and a community that grows around the track and beyond it.
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-black to-gray-900 px-6 py-16 md:py-20">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-10 text-center">
+                    <p class="orbitron mb-3 text-xs uppercase tracking-[0.3em] text-[#ffb84d]">Our purpose</p>
+                    <h2 class="orbitron text-3xl font-bold md:text-4xl"><span class="gradient-text">MISSION</span> &amp; VISION</h2>
+                </div>
+                <div class="grid gap-8 md:grid-cols-2">
+                    <article class="rounded-2xl border border-white/10 bg-gray-900/50 p-8 md:p-10">
+                        <p class="orbitron mb-4 text-xs uppercase tracking-[0.3em] text-[#ffb84d]">Our Mission</p>
+                        <h3 class="orbitron mb-5 text-2xl font-bold md:text-3xl">Build an F1-style race car from scratch.</h3>
+                        <p class="leading-relaxed text-gray-300">To design and build an F1-style race car from scratch, while investing in the next generation of skilled engineers and innovators.</p>
+                    </article>
+                    <article class="rounded-2xl border border-white/10 bg-gray-900/50 p-8 md:p-10">
+                        <p class="orbitron mb-4 text-xs uppercase tracking-[0.3em] text-[#ffb84d]">Our Vision</p>
+                        <h3 class="orbitron mb-5 text-2xl font-bold md:text-3xl">Electric mobility for tomorrow.</h3>
+                        <p class="leading-relaxed text-gray-300">We envision electric vehicles setting the standard for performance, sustainability, and innovation through advanced technologies and purposeful design.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-black to-gray-900 px-6 py-16 md:py-20">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-10 text-center">
+                    <p class="orbitron mb-3 text-xs uppercase tracking-[0.3em] text-[#ffb84d]">How we work</p>
+                    <h2 class="orbitron text-3xl font-bold md:text-4xl"><span class="gradient-text">OUR</span> PROCESS</h2>
+                </div>
+                <div class="process-chain">
+                    <article class="process-step rounded-2xl border border-white/10 bg-gray-900/50 p-8">
+                        <span class="process-node" aria-hidden="true">01</span>
+                        <h3 class="orbitron mb-4 text-xl font-bold">Designing</h3>
+                        <p class="leading-relaxed text-gray-300">We set system-level goals and design every component for simplicity, efficiency, and integration.</p>
+                    </article>
+                    <article class="process-step rounded-2xl border border-white/10 bg-gray-900/50 p-8">
+                        <span class="process-node" aria-hidden="true">02</span>
+                        <h3 class="orbitron mb-4 text-xl font-bold">Design Reviews</h3>
+                        <p class="leading-relaxed text-gray-300">Team members and alumni review designs, keeping them on track and helping newer members understand the vehicle.</p>
+                    </article>
+                    <article class="process-step rounded-2xl border border-white/10 bg-gray-900/50 p-8">
+                        <span class="process-node" aria-hidden="true">03</span>
+                        <h3 class="orbitron mb-4 text-xl font-bold">Manufacturing</h3>
+                        <p class="leading-relaxed text-gray-300">We machine precision parts in-house, giving members practical manufacturing experience.</p>
+                    </article>
+                    <article class="process-step rounded-2xl border border-white/10 bg-gray-900/50 p-8">
+                        <span class="process-node" aria-hidden="true">04</span>
+                        <h3 class="orbitron mb-4 text-xl font-bold">Testing</h3>
+                        <p class="leading-relaxed text-gray-300">Weekly testing ensures reliability, sharpens driver skills, and optimizes vehicle dynamics.</p>
+                    </article>
+                    <article class="process-step rounded-2xl border border-white/10 bg-gray-900/50 p-8">
+                        <span class="process-node" aria-hidden="true">05</span>
+                        <h3 class="orbitron mb-4 text-xl font-bold">Our Race</h3>
+                        <p class="leading-relaxed text-gray-300">We compete at Formula Student events, showcasing our engineering, innovation, and performance.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 py-16 text-center md:py-20">
+            <p class="mx-auto mb-7 max-w-2xl text-lg leading-relaxed text-gray-300">Every generation represents the next step in a shared mission: develop engineers and build a competitive Formula Student race car.</p>
+            <div class="flex flex-col justify-center gap-4 sm:flex-row">
+                <a href="vehicles.html" class="ember-button rounded-full px-7 py-3 font-semibold">Explore the generations</a>
+                <a href="contact.html" class="rounded-full border border-white/25 px-7 py-3 hover:border-[#ffb84d] hover:text-[#ffb84d]">Talk to our team</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#111110] px-6 py-8 text-center text-sm text-gray-500">
+        <a href="index.html" class="orbitron mb-2 inline-block font-bold text-gray-200"><span class="gradient-text">MECHX</span>HAUSTERS</a>
+        <p>Designed around performance. Made for the next generation of drivers.</p>
+        <p class="mt-4">&copy; 2026 MECHXHAUSTERS</p>
+    </footer>
+    </div>
+
+    <script>
+        const aboutLoader = document.getElementById('aboutLoader');
+        const aboutLoaderVideo = document.getElementById('aboutLoaderVideo');
+        const aboutPage = document.getElementById('aboutPage');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let loaderDismissed = false;
+
+        function dismissAboutLoader() {
+            if (loaderDismissed) {
+                return;
+            }
+            loaderDismissed = true;
+            aboutPage.inert = false;
+            document.documentElement.classList.add('about-page-ready');
+            aboutLoader.classList.add('is-fading');
+            window.setTimeout(function() {
+                aboutLoader.remove();
+            }, 750);
+        }
+
+        aboutPage.inert = true;
+        const loaderStartupTimeout = reducedMotion ? null : window.setTimeout(function() {
+            if (aboutLoaderVideo.readyState === 0) {
+                console.error('The About page loader video did not start in time.');
+                dismissAboutLoader();
+            }
+        }, 12000);
+        aboutLoaderVideo.addEventListener('loadeddata', function() {
+            if (loaderStartupTimeout !== null) {
+                window.clearTimeout(loaderStartupTimeout);
+            }
+        }, { once: true });
+        aboutLoaderVideo.addEventListener('ended', dismissAboutLoader, { once: true });
+        aboutLoaderVideo.addEventListener('error', function() {
+            console.error('The About page loader video could not be loaded.');
+            dismissAboutLoader();
+        }, { once: true });
+
+        if (reducedMotion) {
+            dismissAboutLoader();
+        } else {
+            aboutLoaderVideo.play().catch(function(error) {
+                if (loaderDismissed) {
+                    return;
+                }
+                console.error('The About page loader video could not start.', error);
+                dismissAboutLoader();
+            });
+        }
+
+        const menuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuButton.addEventListener('click', function() {
+            const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', String(!isExpanded));
+            mobileMenu.classList.toggle('hidden');
+        });
+
+    </script>
+</body>
+</html>

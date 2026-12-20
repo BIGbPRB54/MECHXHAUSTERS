@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>MECHXHAUSTERS | Media</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="site-theme.css">
+    <style>
+        :root { --primary:#f06a32; --secondary:#ffb84d; --dark:#111110; }
+        body { margin:0; font-family:'Montserrat',sans-serif; background:var(--dark); color:#f5f1ea; }
+        h1,h2,.orbitron { font-family:'Orbitron',sans-serif; }
+        .gradient-text { background:linear-gradient(90deg,var(--primary),var(--secondary)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .team-gallery img { aspect-ratio:4/3; object-fit:cover; }
+        .video-stage { height:calc(100vh - 73px); min-height:520px; padding:24px; }
+        .video-frame { width:100%; height:100%; border:0; border-radius:18px; background:#000; }
+        .video-caption { position:absolute; top:36px; left:36px; z-index:2; max-width:min(440px,calc(100% - 72px)); padding:1rem 1.25rem; border:1px solid rgba(255,255,255,.16); border-radius:14px; background:rgba(17,17,16,.78); color:#fff; backdrop-filter:blur(8px); pointer-events:none; }
+        .video-caption h2 { margin:0; color:#fff; font-size:1.05rem; font-weight:700; letter-spacing:.04em; }
+        .video-caption p { margin:.4rem 0 0; color:#e5e7eb; font-size:.9rem; line-height:1.5; }
+        @media (max-width:640px) {
+            .video-stage { min-height:420px; padding:12px; }
+            .video-frame { border-radius:12px; }
+            .video-caption { top:22px; left:22px; max-width:calc(100% - 44px); padding:.75rem 1rem; }
+            .video-stage > a { right:22px; bottom:22px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed z-50 w-full border-b border-white/10 bg-black/75 px-6 py-4 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="index.html" class="orbitron text-2xl font-bold"><span class="gradient-text">MECHX</span>HAUSTERS</a>
+            <div class="hidden items-center space-x-8 md:flex">
+                <a href="index.html" class="hover:text-[#ffb84d]">Home</a>
+                <a href="about.html" class="hover:text-[#ffb84d]">About</a>
+                <a href="vehicles.html" class="hover:text-[#ffb84d]">Generations</a>
+                <a href="racetrack-events.html" class="hover:text-[#ffb84d]">Our Journey</a>
+                <a href="media.html" class="text-[#ffb84d]">Media</a>
+                <a href="contact.html" class="hover:text-[#ffb84d]">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-[73px]">
+        <section class="px-6 py-16">
+            <div class="mx-auto max-w-7xl">
+                <div class="mb-10 text-center">
+                    <p class="mb-3 text-sm uppercase tracking-[0.3em] text-[#bd5528]">The people behind the cars</p>
+                    <h1 class="orbitron text-3xl font-bold md:text-4xl"><span class="gradient-text">TEAM</span> MOMENTS</h1>
+                    <p class="mx-auto mt-4 max-w-2xl text-gray-500">A few memories from our team and competition journey.</p>
+                </div>
+                <div class="team-gallery grid gap-6 md:grid-cols-3">
+                    <figure class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <img class="w-full" src="./teamgrp8.jpg" alt="MECHXHAUSTERS team with its car at SUPRA SAE 2024" loading="lazy">
+                        <figcaption class="p-4 text-sm text-gray-500">SUPRA SAE 2024</figcaption>
+                    </figure>
+                    <figure class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <img class="w-full" src="./teamgrp9.jpeg" alt="MECHXHAUSTERS team at SUPRA SAE 2025" loading="lazy">
+                        <figcaption class="p-4 text-sm text-gray-500">SUPRA SAE 2025</figcaption>
+                    </figure>
+                    <figure class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <img class="w-full" src="./teamgrp10.jpeg" alt="MECHXHAUSTERS team at Formula Imperial 2026" loading="lazy">
+                        <figcaption class="p-4 text-sm text-gray-500">Formula Imperial 2026</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-stage relative">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/DNddNipTQzo?si=RjyAZH2j04cwTa2B" title="MECHXHAUSTERS YouTube video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption"><h2>MECHX 10.0</h2><p>Team car and competition highlights.</p></div>
+            <a class="absolute bottom-10 right-10 z-10 rounded-full bg-gradient-to-r from-[#f06a32] to-[#ffb84d] px-6 py-3 font-semibold text-[#17120e] shadow-lg transition hover:brightness-110" href="https://youtu.be/DNddNipTQzo?si=DR9zFgwuoiUTdQyo" target="_blank" rel="noopener">Watch video 1 on YouTube</a>
+        </section>
+
+        <section class="video-stage relative">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/DxOZFhY9IYA?si=Ks2RCIymA9c-RPbu" title="MECHXHAUSTERS YouTube video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-caption"><h2>TEAM VIDEO</h2><p>Formula Imperial</p></div>
+            <a class="absolute bottom-10 right-10 z-10 rounded-full bg-gradient-to-r from-[#f06a32] to-[#ffb84d] px-6 py-3 font-semibold text-[#17120e] shadow-lg transition hover:brightness-110" href="https://youtu.be/DxOZFhY9IYA?si=eqDiC9HLCtAlixFm" target="_blank" rel="noopener">Watch video 2 on YouTube</a>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-black px-6 py-8 text-center text-sm text-gray-500">
+        <a href="index.html" class="orbitron mb-2 inline-block font-bold text-gray-200"><span class="gradient-text">MECHX</span>HAUSTERS</a>
+        <p>&copy; 2026 Team MECHXHAUSTERS, NIT Warangal</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECHXHAUSTERS | Our Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #f06a32;
+            --secondary: #ffb84d;
+            --dark: #111110;
+            --dark-soft: #1c1a18;
+            --panel: #24201c;
+            --muted: #d0c5b7;
+            --line: rgba(255,255,255,0.08);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, rgba(240,106,50,0.24), transparent 52%), var(--dark);
+            color: #f5f1ea;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .bg-gradient-to-r {
+            background-image: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+        }
+
+        .bg-gradient-to-b {
+            background-image: linear-gradient(180deg, #111110, #211d19) !important;
+        }
+
+        .text-cyan-400, .text-cyan-300, .text-cyan-500 {
+            color: var(--secondary) !important;
+        }
+
+        .hover\:text-cyan-400:hover {
+            color: var(--secondary) !important;
+        }
+
+        .hover\:border-cyan-400:hover,
+        .hover\:border-cyan-400\/30:hover {
+            border-color: var(--primary) !important;
+        }
+        
+        .hero-gradient {
+            background: radial-gradient(ellipse at 50% 45%, rgba(240,90,32,0.5) 0%, rgba(70,34,20,0.94) 55%, #111110 100%);
+        }
+
+        .bg-black {
+            background-color: #111110 !important;
+        }
+
+        .bg-gray-900\/50 {
+            background-color: #211d19 !important;
+        }
+
+        .bg-gray-900 {
+            background-color: #1b1917 !important;
+        }
+
+        .bg-gray-800 {
+            background-color: #26221e !important;
+        }
+
+        .focus\:ring-cyan-400:focus {
+            --tw-ring-color: rgba(255,184,77,0.55) !important;
+        }
+
+        .journey-road { position:relative; max-width:1080px; margin:0 auto; padding:1rem 0; }
+        .journey-road::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:18px; transform:translateX(-50%); border-radius:999px; background:#33414a; box-shadow:inset 0 0 0 2px rgba(255,255,255,.18); }
+        .journey-road::after { content:""; position:absolute; top:0; bottom:0; left:50%; width:3px; transform:translateX(-50%); background:repeating-linear-gradient(to bottom,#fff 0 18px,transparent 18px 34px); opacity:.85; }
+        .journey-stop { position:relative; width:calc(50% - 58px); margin-bottom:2rem; }
+        .journey-stop:nth-child(odd) { margin-right:auto; text-align:right; }
+        .journey-stop:nth-child(even) { margin-left:auto; }
+        .journey-stop::before { content:""; position:absolute; top:1.55rem; z-index:2; width:22px; height:22px; border:5px solid #fffaf5; border-radius:50%; background:#ed6b35; box-shadow:0 0 0 2px #ed6b35; }
+        .journey-stop:nth-child(odd)::before { right:-68px; }
+        .journey-stop:nth-child(even)::before { left:-68px; }
+        .journey-card { border:1px solid #f0dfd2; border-radius:1rem; background:#fffaf5; padding:1.4rem; box-shadow:0 12px 32px rgba(83,48,29,.08); }
+        .journey-year { color:#b84d24; font-family:'Orbitron',sans-serif; font-size:1.25rem; font-weight:700; }
+        .journey-card h3 { margin-top:.5rem; color:#26343d; font-size:1.1rem; font-weight:700; }
+        .journey-card p { margin-top:.55rem; color:#53606a; line-height:1.65; }
+        .journey-future { position:relative; margin:12rem auto 0; max-width:760px; }
+        .journey-future::before { content:""; position:absolute; left:50%; top:-9rem; height:7rem; border-left:4px dashed #ed6b35; opacity:.65; }
+        .journey-future-card { border:2px dashed #ed6b35; border-radius:1.25rem; background:linear-gradient(135deg,#fff5ed,#fff); padding:2rem; text-align:center; box-shadow:0 16px 38px rgba(83,48,29,.08); }
+        .journey-future-card h3 { color:#26343d; }
+        .journey-future-card p { color:#53606a; }
+        .milestone-slider { max-width:1000px; margin:0 auto; }
+        .milestone-slide[hidden] { display:none; }
+        .milestone-slide { display:grid; overflow:hidden; grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr); border:1px solid #f0dfd2; border-radius:1.25rem; background:#fffaf5; box-shadow:0 16px 38px rgba(83,48,29,.08); }
+        .milestone-photo { position:relative; min-height:340px; background:#f4eee8; }
+        .milestone-photo img { width:100%; height:100%; min-height:340px; object-fit:cover; }
+        .milestone-photo.has-photo .milestone-photo-placeholder { display:none; }
+        .milestone-photo-placeholder { position:absolute; inset:0; display:grid; place-content:center; gap:.45rem; padding:1rem; color:#59636b; text-align:center; background:linear-gradient(135deg,#f4eee8,#fffaf5); }
+        .milestone-photo-placeholder strong { color:#b84d24; font-family:'Orbitron',sans-serif; font-size:1.5rem; }
+        .milestone-copy { align-self:center; padding:2rem; }
+        .milestone-copy .milestone-year { color:#b84d24; font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; }
+        .milestone-copy h3 { margin-top:.6rem; color:#26343d; font-size:1.35rem; font-weight:700; }
+        .milestone-copy p { margin-top:.8rem; color:#53606a; line-height:1.7; }
+        .milestone-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1.5rem; }
+        .milestone-controls button { display:grid; width:44px; height:44px; place-items:center; border:1px solid #e8cbb8; border-radius:50%; background:#fffaf5; color:#b84d24; font-size:1.25rem; }
+        .milestone-controls button:hover { background:#f8e7dc; }
+        .milestone-indicators { display:flex; gap:.5rem; }
+        .milestone-indicators button { width:10px; height:10px; padding:0; border:0; background:#d8c6b9; }
+        .milestone-indicators button[aria-current="true"] { width:26px; border-radius:999px; background:#ed6b35; }
+
+        @media (max-width:700px) {
+            .journey-road::before { left:12px; }
+            .journey-road::after { left:19px; }
+            .journey-stop, .journey-stop:nth-child(odd), .journey-stop:nth-child(even) { width:auto; margin:0 0 1.5rem 54px; text-align:left; }
+            .journey-stop:nth-child(odd)::before, .journey-stop:nth-child(even)::before { left:-52px; right:auto; }
+            .journey-future { margin-top:9rem; }
+            .journey-future::before { left:19px; top:-7rem; height:5rem; }
+            .milestone-slide { grid-template-columns:1fr; }
+            .milestone-photo, .milestone-photo img { min-height:240px; }
+            .milestone-copy { padding:1.5rem; }
+        }
+        
+        .loading-bar {
+            animation: load 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
+        
+        @keyframes load {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+    <link rel="stylesheet" href="site-theme.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full py-4 px-6 z-40 backdrop-blur-md bg-black/50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="orbitron text-2xl font-bold">
+                <span class="gradient-text">MECHX</span>HAUSTERS
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                 <a href="index.html" class="ml-6 px-6 py-2 bg-gradient-to-r from-purple-700 to-cyan-500                    rounded-full orbitron hover:opacity-90 transition">Home</a>
+                <a href="about.html" class="hover:text-cyan-400 transition">About</a>
+                <a href="vehicles.html" class="hover:text-cyan-400 transition">Generations</a>
+                <a href="racetrack-events.html" class="hover:text-cyan-400 transition text-cyan-400">Our Journey</a>
+                <a href="media.html" class="hover:text-cyan-400 transition">Media</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contact</a>
+                           </div>
+            
+            <button id="mobileMenuButton" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden absolute top-full left-0 w-full bg-black/95 p-6 border-t border-gray-800">
+            <div class="flex flex-col space-y-4">
+                <a href="about.html" class="py-2 hover:text-cyan-400 transition">About</a>
+                <a href="vehicles.html" class="py-2 hover:text-cyan-400 transition">Generations</a>
+                <a href="racetrack-events.html" class="py-2 hover:text-cyan-400 transition">Our Journey</a>
+                <a href="media.html" class="py-2 hover:text-cyan-400 transition">Media</a>
+                <a href="contact.html" class="py-2 hover:text-cyan-400 transition">Contact</a>
+                <a href="#" class="mt-4 px-6 py-3 bg-gradient-to-r from-purple-700 to-cyan-500 rounded-full orbitron text-center hover:opacity-90 transition">Reserve Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section for Racing Events -->
+    <section class="relative isolate min-h-[420px] flex items-center justify-center overflow-hidden hero-gradient pt-20">
+        <img src="./mechxlogo.png" alt="" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 object-contain opacity-20" style="width:min(760px,88vw);height:90%;filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply">
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <h1 class="orbitron text-5xl md:text-6xl font-bold mb-4">
+                <span class="gradient-text">OUR</span> JOURNEY
+            </h1>
+            <p class="orbitron text-sm md:text-base font-semibold tracking-[0.2em] text-[#bd5528] mb-4">
+                CELEBRATING 10 YEARS OF ICV · 2016–2026
+            </p>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto text-gray-300">
+                A decade of ICV at NIT Warangal—from our founding in 2016 to Formula Imperial 2026 and the move towards electric mobility.
+            </p>
+        </div>
+    </section>
+
+    <!-- Team Journey -->
+    <section class="py-20 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    From a founding team of students to a Formula Student program building complete race cars in-house.
+                </p>
+            </div>
+            <ol class="journey-road" aria-label="Team MECHXHAUSTERS timeline">
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2016</p><h3>Team Founded</h3><p>Team MECHXHAUSTERS was founded at NIT Warangal with a vision to design and build Formula SAE cars.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2017</p><h3>First Complete Car</h3><p>The team completed the full car manufacturing process for the first time.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2018</p><h3>First Competition</h3><p>MechXhausters participated in its first Formula Student event at SUPRA SAE India.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2021</p><h3>Back on Track</h3><p>After the pandemic, the team resumed activities and competed at Formula Bharat.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2023</p><h3>Growing Consistency</h3><p>Secured 17th place at SUPRA 2023 among 54 teams.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2024</p><h3>Strong Static Results</h3><p>Rank 1 in Combined Static Events and Cost Report, Rank 3 in Engineering Design, and 12th overall among 60 teams.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2025</p><h3>Business Plan Podium</h3><p>Earned 3rd place in the SUPRA SAE Business Plan Presentation and began focused research in electric mobility.</p></article></li>
+                <li class="journey-stop"><article class="journey-card"><p class="journey-year">2026</p><h3>Formula Imperial</h3><p>At BIC, Noida: Rank 3 in Endurance, Rank 2 in Cost and Manufacturing, People's Choice Award and Lightest Car Award.</p></article></li>
+            </ol>
+            <div class="journey-future">
+                <article class="journey-future-card">
+                    <p class="orbitron text-xs uppercase tracking-[0.3em] text-[#bd5528]">The road ahead · In development</p>
+                    <h3 class="orbitron mt-3 text-2xl font-bold md:text-3xl">Electric Mobility</h3>
+                    <p class="mx-auto mt-3 max-w-xl">The next chapter is underway: building our knowledge and capabilities for electric race cars. This is a future goal, not a completed milestone.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Race Calendar Section -->
+    <section class="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="orbitron text-3xl md:text-4xl font-bold mb-4">
+                    <span class="gradient-text">MAJOR</span> MILESTONES
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    The results and achievements that define the team's competitive journey.
+                </p>
+            </div>
+
+            <div class="milestone-slider" id="milestoneSlider" aria-roledescription="carousel" aria-label="Team achievements">
+                <article class="milestone-slide" data-milestone-slide>
+                    <div class="milestone-photo"><img src="./aw3.jpg" alt="MECHXHAUSTERS team at SUPRA SAE India 2024"><div class="milestone-photo-placeholder"><strong>SUPRA SAE 2024</strong></div></div>
+                    <div class="milestone-copy"><p class="milestone-year">SUPRA SAE · 2024</p><h3>Static events podium</h3><p>Rank 1 in Combined Static Events and Cost Report, Rank 3 in Engineering Design, and 12th overall.</p></div>
+                </article>
+                <article class="milestone-slide" data-milestone-slide hidden>
+                    <div class="milestone-photo"><img src="./teamgrp9.jpeg" alt="MECHXHAUSTERS team at SUPRA SAE 2025"><div class="milestone-photo-placeholder"><strong>SUPRA SAE 2025</strong></div></div>
+                    <div class="milestone-copy"><p class="milestone-year">SUPRA SAE · 2025</p><h3>Business Plan Presentation · 3rd</h3><p>Recognized for the team's business plan presentation at SUPRA SAE 2025.</p></div>
+                </article>
+                <article class="milestone-slide" data-milestone-slide hidden>
+                    <div class="milestone-photo"><img src="./aw1.jpeg" alt="Formula Imperial 2026 awards"><div class="milestone-photo-placeholder"><strong>FORMULA IMPERIAL 2026</strong></div></div>
+                    <div class="milestone-copy"><p class="milestone-year">FORMULA IMPERIAL · 2026</p><h3>Four awards at BIC</h3><p>Rank 3 in Endurance, Rank 2 in Cost and Manufacturing, People's Choice Award and Lightest Car Award.</p></div>
+                </article>
+                <article class="milestone-slide" data-milestone-slide hidden>
+                    <div class="milestone-photo"><img src="./aw2.jpeg" alt="MECHXHAUSTERS team celebrating at an awards ceremony"><div class="milestone-photo-placeholder"><strong>Team award moment</strong></div></div>
+                    <div class="milestone-copy"><p class="milestone-year">TEAM ACHIEVEMENT</p><h3>Team Award Moment</h3><p>A celebration of the team's achievements at competition.</p></div>
+                </article>
+                <div class="milestone-controls">
+                    <button type="button" data-milestone-prev aria-label="Previous achievement">&larr;</button>
+                    <div class="milestone-indicators" aria-label="Choose achievement">
+                        <button type="button" data-milestone-dot aria-label="Show achievement 1"></button>
+                        <button type="button" data-milestone-dot aria-label="Show achievement 2"></button>
+                        <button type="button" data-milestone-dot aria-label="Show achievement 3"></button>
+                        <button type="button" data-milestone-dot aria-label="Show achievement 4"></button>
+                    </div>
+                    <button type="button" data-milestone-next aria-label="Next achievement">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter (replicated from home for consistency) -->
+    <section class="py-16 px-6 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="orbitron text-2xl md:text-3xl font-bold mb-4">
+                <span class="gradient-text">STAY</span> UPDATED
+            </h3>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                Be the first to receive exclusive updates on new models, limited editions, and special events.
+            </p>
+            
+            <form class="flex flex-col sm:flex-row gap-3 justify-center max-w-xl mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-grow px-5 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-cyan-400 focus:border-transparent outline-none transition">
+                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-purple-700 to-cyan-500 rounded-lg orbitron font-semibold hover:opacity-90 transition">
+                    Subscribe
+                </button>
+            </form>
+            
+            <p class="text-gray-500 text-xs mt-4">
+                By subscribing, you agree to our <a href="#" class="text-cyan-400 hover:underline">Privacy Policy</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer (replicated from home for consistency) -->
+    <footer class="bg-black py-12 px-6 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between mb-12">
+                <div class="mb-8 md:mb-0">
+                    <a href="index.html" class="orbitron text-2xl font-bold mb-4 block">
+                        <span class="gradient-text">MECHX</span>HAUSTERS
+                    </a>
+                    <p class="text-gray-500 max-w-md">
+                        Redefining the boundaries of combustion performance through relentless innovation and racing heritage.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="orbitron font-semibold text-gray-300 mb-4">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="vehicles.html" class="text-gray-500 hover:text-cyan-400 transition">Models</a></li>
+                            <li><a href="racetrack-events.html" class="text-gray-500 hover:text-cyan-400 transition">Our Journey</a></li>
+                            <li><a href="contact.html" class="text-gray-500 hover:text-cyan-400 transition">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="orbitron font-semibold text-gray-300 mb-4">Company</h4>
+                        <ul class="space-y-3">
+                            <li><a href="about.html" class="text-gray-500 hover:text-cyan-400 transition">About Us</a></li>
+                            <li><a href="media.html" class="text-gray-500 hover:text-cyan-400 transition">Media</a></li>
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Newsroom</a></li>
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="orbitron font-semibold text-gray-300 mb-4">Legal</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Terms of Service</a></li>
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Cookie Policy</a></li>
+                            <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition">Recall Information</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="hidden" aria-hidden="true">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/mechxhausters.nitw?gwpx=MXB3M2RhY3A2ajIxag==" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-cyan-400 transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/team-mechxhausters/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-cyan-400 transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="hidden" aria-hidden="true">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://youtube.com/@teammechxhausters?si=Bip1hlV_QJ9Kr0Xr" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-cyan-400 transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 576 512">
+                            <path d="M549.7 124.1c-6.3-23.7-24.9-42.2-48.5-48.5C465.3 64 288 64 288 64S110.7 64 74.8 75.6c-23.7 6.3-42.2 24.9-48.5 48.5C15.6 160 15.6 256 15.6 256s0 96 10.7 131.9c6.3 23.7 24.9 42.2 48.5 48.5C110.7 448 288 448 288 448s177.3 0 213.2-11.6c23.7-6.3 42.2-24.9 48.5-48.5 10.7-35.9 10.7-131.9 10.7-131.9s0-96-10.7-131.9zM232 336V176l142 80-142 80z"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="text-gray-500 text-sm">
+                    © 2024 MechXhausters Automotive. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Animate elements when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const milestoneSlider = document.getElementById('milestoneSlider');
+        if (milestoneSlider) {
+            const slides = Array.from(milestoneSlider.querySelectorAll('[data-milestone-slide]'));
+            const dots = Array.from(milestoneSlider.querySelectorAll('[data-milestone-dot]'));
+            let activeSlide = 0;
+
+            function showMilestone(index) {
+                activeSlide = (index + slides.length) % slides.length;
+                slides.forEach((slide, slideIndex) => {
+                    slide.hidden = slideIndex !== activeSlide;
+                });
+                dots.forEach((dot, dotIndex) => {
+                    dot.setAttribute('aria-current', String(dotIndex === activeSlide));
+                });
+            }
+
+            slides.forEach(slide => {
+                const image = slide.querySelector('img');
+                if (!image) return;
+                if (image.complete && image.naturalWidth > 0) {
+                    image.parentElement.classList.add('has-photo');
+                }
+                image.addEventListener('load', function() {
+                    this.parentElement.classList.add('has-photo');
+                });
+                image.addEventListener('error', function() {
+                    this.hidden = true;
+                });
+            });
+
+            milestoneSlider.querySelector('[data-milestone-prev]').addEventListener('click', function() {
+                showMilestone(activeSlide - 1);
+            });
+            milestoneSlider.querySelector('[data-milestone-next]').addEventListener('click', function() {
+                showMilestone(activeSlide + 1);
+            });
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    showMilestone(index);
+                });
+            });
+            showMilestone(0);
+        }
+    </script>
+</body>
+</html>
